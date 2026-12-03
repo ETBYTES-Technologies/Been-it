@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEVE. BRO. LISTEN. 🥲</title>
+<meta name="description" content="A completely serious, totally official request for food money from Steve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070c;
+    --neon:#00FFC6;
+    --pink:#FF2E88;
+    --yellow:#FFE600;
+    --purple:#B026FF;
+    --orange:#FF7A00;
+    --ink:#07070c;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#f4f4f8;
+    font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ---------- animated background ---------- */
+  body::before{
+    content:"";
+    position:fixed; inset:-25%;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(0,255,198,.20), transparent 45%),
+      radial-gradient(circle at 82% 26%, rgba(255,46,136,.20), transparent 45%),
+      radial-gradient(circle at 50% 88%, rgba(176,38,255,.22), transparent 50%);
+    filter:blur(30px);
+    animation:drift 16s ease-in-out infinite alternate;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    100%{transform:translate3d(3%,-4%,0) scale(1.18)}
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 25%, #000 15%, transparent 72%);
+    mask-image:radial-gradient(circle at 50% 25%, #000 15%, transparent 72%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- floating emoji layer ---------- */
+  .emoji-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .emoji-layer span{
+    position:absolute;
+    bottom:-12vh;
+    font-size:var(--size);
+    animation:floatUp var(--dur) linear infinite;
+    animation-delay:var(--delay);
+    opacity:0;
+    filter:drop-shadow(0 0 14px rgba(0,255,198,.35));
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    12%{opacity:.85}
+    88%{opacity:.85}
+    100%{transform:translateY(-118vh) rotate(340deg);opacity:0}
+  }
+
+  main{position:relative;z-index:2}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+    padding:70px 20px 50px;
+  }
+  .kicker{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(.65rem,2vw,.9rem);
+    letter-spacing:.28em;
+    color:var(--pink);
+    text-shadow:0 0 24px rgba(255,46,136,.7);
+    margin:0 0 26px;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  .title{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.85rem,6.6vw,5rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:0;
+    text-transform:uppercase;
+    display:block;
+    max-width:14ch;
+  }
+  .title .word{display:inline-block;white-space:nowrap;margin:0 .10em}
+  .title .l{
+    display:inline-block;
+    animation:wave 2.4s ease-in-out infinite;
+    animation-delay:calc(var(--i) * .045s);
+    will-change:transform;
+    transition:scale .2s ease, filter .2s ease;
+    cursor:default;
+  }
+  .title .l:hover{
+    scale:1.45;
+    filter:drop-shadow(0 0 22px currentColor);
+  }
+  @keyframes wave{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-.15em) rotate(-2.5deg)}
+  }
+
+  .sub{
+    max-width:620px;
+    margin:30px auto 0;
+    font-size:clamp(1rem,2.2vw,1.2rem);
+    line-height:1.65;
+    color:#c9c9d6;
+  }
+  .sub strong{color:var(--neon)}
+
+  .scroll-hint{
+    margin-top:46px;
+    font-family:'Bungee',sans-serif;
+    font-size:.75rem;
+    letter-spacing:.22em;
+    color:var(--yellow);
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    overflow:hidden;
+    border-top:2px solid rgba(255,255,255,.10);
+    border-bottom:2px solid rgba(255,255,255,.10);
+    background:rgba(0,255,198,.06);
+  }
+  .marquee-track{display:flex;white-space:nowrap;animation:scroll 26s linear infinite;will-change:transform}
+  .marquee-track span{
+    padding:14px 0;
+    font-family:'Bungee',sans-serif;
+    font-size:.9rem;
+    letter-spacing:.05em;
+    color:var(--neon);
+  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,120px) 20px}
+  .sec-title{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.4rem,4vw,2.4rem);
+    line-height:1.15;
+    margin:0 0 8px;
+    color:#fff;
+    text-transform:uppercase;
+  }
+  .sec-title em{font-style:normal;color:var(--yellow)}
+  .sec-sub{color:#9a9aae;margin:0;font-size:1.02rem}
+
+  /* ---------- cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+    margin-top:38px;
+  }
+  .card{
+    background:rgba(255,255,255,.04);
+    border:2px solid rgba(255,255,255,.10);
+    border-radius:22px;
+    padding:24px 22px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(0,255,198,.12),transparent 60%);
+    opacity:0;transition:opacity .25s ease;
+  }
+  .card:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--neon);box-shadow:0 0 46px rgba(0,255,198,.22)}
+  .card:hover::before{opacity:1}
+  .card .big{font-size:2.1rem;line-height:1;display:block;margin-bottom:14px}
+  .card h3{
+    font-family:'Bungee',sans-serif;
+    font-size:.98rem;
+    margin:0 0 10px;
+    color:var(--neon);
+    letter-spacing:.02em;
+  }
+  .card p{margin:0;color:#b7b7c6;font-size:.95rem;line-height:1.55}
+
+  /* ---------- meter ---------- */
+  .meter-wrap{margin-top:44px}
+  .meter-label{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Bungee',sans-serif;
+    font-size:.82rem;letter-spacing:.12em;
+    margin-bottom:12px;
+    color:#fff;
+  }
+  .meter-label .crit{color:var(--pink);animation:pulse 1.2s ease-in-out infinite}
+  .meter{
+    height:38px;border-radius:999px;
+    border:2px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.05);
+    overflow:hidden;position:relative;
+  }
+  .meter-fill{
+    position:relative;
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--neon),var(--yellow),var(--orange),var(--pink));
+    border-radius:999px;
+    transition:width 2.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .meter-fill::after{
+    content:"";position:absolute;inset:0;border-radius:999px;
+    background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 12px,transparent 12px 24px);
+    animation:stripes 1s linear infinite;
+  }
+  @keyframes stripes{to{background-position:34px 0}}
+
+  /* ---------- amounts ---------- */
+  .amounts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
+  .amount{
+    font-family:'Bungee',sans-serif;
+    font-size:.95rem;
+    border:3px solid var(--neon);
+    background:transparent;
+    color:var(--neon);
+    padding:16px 26px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .amount:nth-child(2){border-color:var(--yellow);color:var(--yellow)}
+  .amount:nth-child(3){border-color:var(--pink);color:var(--pink)}
+  .amount:nth-child(4){border-color:var(--purple);color:var(--purple)}
+  .amount:nth-child(5){border-color:var(--orange);color:var(--orange)}
+  .amount:hover,.amount:focus-visible{
+    background:currentColor;
+    color:var(--ink)!important;
+    transform:translateY(-5px) scale(1.06);
+    box-shadow:0 0 42px currentColor;
+    outline:none;
+  }
+
+  /* ---------- yes / no ---------- */
+  .actions{
+    position:relative;
+    display:flex;gap:26px;justify-content:center;align-items:center;
+    flex-wrap:wrap;
+    min-height:200px;
+    margin-top:44px;
+  }
+  .btn{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(.9rem,2.2vw,1.15rem);
+    padding:22px 38px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,1.5,.4,1), box-shadow .25s ease;
+  }
+  .btn-yes{
+    background:linear-gradient(135deg,var(--neon),var(--yellow));
+    color:var(--ink);
+    box-shadow:0 0 0 rgba(0,255,198,0);
+    animation:yesGlow 2s ease-in-out infinite;
+  }
+  @keyframes yesGlow{
+    0%,100%{box-shadow:0 0 26px rgba(0,255,198,.55)}
+    50%{box-shadow:0 0 58px rgba(255,230,0,.75)}
+  }
+  .btn-yes:hover{transform:translateY(-6px) scale(1.08)}
+
+  .btn-no{
+    background:rgba(255,255,255,.06);
+    color:#e6e6f0;
+    border:3px solid rgba(255,255,255,.22);
+    transition:transform .28s cubic-bezier(.2,1.4,.4,1), font-size .2s;
+  }
+
+  /* ---------- fine print ---------- */
+  .terms{
+    background:rgba(255,255,255,.03);
+    border:2px dashed rgba(255,255,255,.14);
+    border-radius:22px;
+    padding:30px 26px;
+    margin-top:36px;
+  }
+  .terms ol{margin:0;padding-left:22px;color:#b7b7c6;line-height:1.9;font-size:.98rem}
+  .terms li strong{color:var(--yellow)}
+
+  /* ---------- whatsapp CTA ---------- */
+  .wa-wrap{text-align:center;margin-top:44px}
+  .btn-wa{
+    display:inline-block;
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(.85rem,2.2vw,1.05rem);
+    text-decoration:none;
+    padding:20px 36px;
+    border-radius:999px;
+    background:var(--pink);
+    color:#fff;
+    box-shadow:0 0 42px rgba(255,46,136,.5);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-wa:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 0 70px rgba(255,46,136,.8)}
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center;
+    padding:60px 20px 80px;
+    color:#6b6b82;
+    font-size:.85rem;
+    line-height:1.8;
+    position:relative;z-index:2;
+  }
+  footer .heart{color:var(--pink)}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:34px;
+    transform:translate(-50%,160%);
+    background:var(--neon);color:var(--ink);
+    font-family:'Bungee',sans-serif;font-size:.85rem;
+    padding:16px 28px;border-radius:999px;
+    z-index:300;pointer-events:none;
+    box-shadow:0 0 50px rgba(0,255,198,.6);
+    transition:transform .45s cubic-bezier(.2,1.4,.4,1);
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:500;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(7,7,12,.88);
+    backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;
+    transition:opacity .35s ease;
+    padding:20px;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+  .overlay-card{
+    background:linear-gradient(160deg,#12121c,#0b0b12);
+    border:3px solid var(--neon);
+    border-radius:28px;
+    padding:44px 32px;
+    max-width:520px;
+    text-align:center;
+    box-shadow:0 0 90px rgba(0,255,198,.35);
+    transform:scale(.85);
+    transition:transform .4s cubic-bezier(.2,1.5,.4,1);
+  }
+  .overlay.show .overlay-card{transform:scale(1)}
+  .overlay-card .ov-emoji{font-size:3rem;margin-bottom:14px}
+  .overlay-card h2{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.2rem,4vw,1.7rem);
+    margin:0 0 16px;color:var(--neon);line-height:1.2;
+  }
+  .overlay-card p{color:#c2c2d2;margin:0 0 12px;line-height:1.6}
+  .btn-close{
+    margin-top:18px;
+    background:transparent;border:2px solid rgba(255,255,255,.25);
+    color:#cfcfdd;font-family:'Bungee',sans-serif;font-size:.8rem;
+    padding:12px 26px;border-radius:999px;cursor:pointer;
+    transition:.2s;
+  }
+  .btn-close:hover{border-color:var(--neon);color:var(--neon)}
+
+  /* ---------- confetti ---------- */
+  .confetti{
+    position:fixed;z-index:600;pointer-events:none;
+    font-size:28px;will-change:transform,opacity;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="emoji-layer" id="emojiLayer" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="kicker">🚨 URGENT TRANSMISSION · FOR STEVE · PRIORITY LEVEL: HANGRY 🚨</p>
+    <p class="kicker" style="margin-top:-18px; color:var(--neon); font-size:.6rem; letter-spacing:.18em; opacity:.8;">
+      (Yes, I made one for Kelvin too. Equal opportunity hunger. 🫡)
+    </p>
+    <h1 class="title" id="title" data-text="STEVE. BRO. LISTEN."></h1>
+    <p class="sub">
+      <strong>Steve, my guy,</strong> your boy is officially broke. The fridge is empty,
+      my stomach is performing a solo concert, and my last proper meal is now
+      a beautiful, distant memory. 🥲<br><br>
+      I'm not asking for a loan. I'm requesting a <strong>rescue mission</strong>.
+      You're the only one who can save this comrade. 🫡
+    </p>
+    <p class="scroll-hint">▼ SCROLL FOR EVIDENCE ▼</p>
+  </header>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>🍽️ SEND FOOD MONEY &nbsp;•&nbsp; 🫡 SAVE A COMRADE &nbsp;•&nbsp; 💸 NO AMOUNT IS TOO SMALL &nbsp;•&nbsp; 😭 MY STOMACH IS DOING KARAOKE &nbsp;•&nbsp; 🍚 ONE PLATE = ONE LIFE &nbsp;•&nbsp; 🙏 STEVE PLEASE &nbsp;•&nbsp; </span>
+      <span>🍽️ SEND FOOD MONEY &nbsp;•&nbsp; 🫡 SAVE A COMRADE &nbsp;•&nbsp; 💸 NO AMOUNT IS TOO SMALL &nbsp;•&nbsp; 😭 MY STOMACH IS DOING KARAOKE &nbsp;•&nbsp; 🍚 ONE PLATE = ONE LIFE &nbsp;•&nbsp; 🙏 STEVE PLEASE &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <!-- ================= EVIDENCE ================= -->
+  <section class="reveal">
+    <h2 class="sec-title">The <em>Evidence</em> 📋</h2>
+    <p class="sec-sub">Collected carefully. Reviewed by nobody. 100% accurate.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="big">🍚</span>
+        <h3>Exhibit A</h3>
+        <p>The last time I ate, the food was honestly just a rumour. I heard about it. I never met it.</p>
+      </div>
+      <div class="card">
+        <span class="big">📚</span>
+        <h3>Exhibit B</h3>
+        <p>I studied so hard my body started using my own fat reserves as a scholarship fund.</p>
+      </div>
+      <div class="card">
+        <span class="big">🔋</span>
+        <h3>Exhibit C</h3>
+        <p>My brain is currently running on 2% battery and pure vibes. The vibes are also running out.</p>
+      </div>
+      <div class="card">
+        <span class="big">🕳️</span>
+        <h3>Exhibit D</h3>
+        <p>I opened my fridge for emotional support. It echoed back. We had a moment.</p>
+      </div>
+      <div class="card">
+        <span class="big">🥲</span>
+        <h3>Exhibit E</h3>
+        <p>Even my shadow left to go find food. It said it would come back. It lied.</p>
+      </div>
+      <div class="card">
+        <span class="big">🧾</span>
+        <h3>Exhibit F</h3>
+        <p>My bank app opened, looked at me, and closed itself. Out of respect. Or pity.</p>
+      </div>
+    </div>
+
+    <!-- HUNGER METER -->
+    <div class="meter-wrap">
+      <div class="meter-label">
+        <span>HUNGER LEVEL</span>
+        <span class="crit">CRITICAL 🚨</span>
+      </div>
+      <div class="meter">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESCUE PACKAGES ================= -->
+  <section class="reveal">
+    <h2 class="sec-title">Choose Your <em>Rescue Package</em> 🎁</h2>
+    <p class="sec-sub">Every option is tax-deductible in the form of eternal gratitude.</p>
+
+    <div class="amounts">
+      <button class="amount" data-msg="KSh 50 — a humble snack. Small but mighty. Respect. 🫡">KSh 50 · A Snack 🍞</button>
+      <button class="amount" data-msg="KSh 100 — a proper meal. A legend's choice. 🍚">KSh 100 · A Meal 🍚</button>
+      <button class="amount" data-msg="KSh 200 — a feast. You are now officially a hero. 🍗">KSh 200 · A Feast 🍗</button>
+      <button class="amount" data-msg="KSh 500 — a whole week of survival. You will be studied in history books. 📜">KSh 500 · Full Week 😭</button>
+      <button class="amount" data-msg="Any amount — generosity has no minimum. You absolute legend. 🙏">Any Amount 🙏</button>
+    </div>
+  </section>
+
+  <!-- ================= YES / NO ================= -->
+  <section class="reveal">
+    <h2 class="sec-title">The <em>Decision</em> 🤝</h2>
+    <p class="sec-sub">One button saves a life. The other one is... shy.</p>
+
+    <div class="actions">
+      <button class="btn btn-yes" id="yesBtn">YES, SAVE A COMRADE 🫡</button>
+      <button class="btn btn-no" id="noBtn">No 💔</button>
+    </div>
+  </section>
+
+  <!-- ================= FINE PRINT ================= -->
+  <section class="reveal">
+    <h2 class="sec-title">Terms &amp; <em>Conditions</em> 📜</h2>
+    <p class="sec-sub">Legally binding in at least zero countries.</p>
+
+    <div class="terms">
+      <ol>
+        <li><strong>This is not a loan.</strong> It's an investment in a future taxpayer.</li>
+        <li>Repayment will be made in <strong>vibes, memes, and one (1) extremely sincere hug</strong>.</li>
+        <li>Interest is calculated in units of <strong>"I'll remember this forever"</strong>.</li>
+        <li>Food, once eaten, <strong>cannot be un-eaten</strong>. No refunds.</li>
+        <li>You will be publicly credited as <strong>Steve, The Provider™</strong> at all future gatherings.</li>
+        <li>Comrade reserves the right to send a <strong>very dramatic voice note</strong> of appreciation.</li>
+      </ol>
+    </div>
+
+    <div class="wa-wrap">
+      <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+        📲 Send this page to Steve on WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with 0% money and 100% desperation 🥲<br>
+  © Comrade Survival Fund · Est. the day the fridge went silent
+</footer>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<!-- celebration overlay -->
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <div class="ov-emoji">🎉🫡🎉</div>
+    <h2>LEGEND STATUS: ACHIEVED</h2>
+    <p>Steve, you are officially a <strong>National Treasure</strong>. 🏆</p>
+    <p>Now slide the funds and let the comrade eat. 🍚💸</p>
+    <button class="btn-close" id="closeBtn">Close (and go eat) 🍽️</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   1. ANIMATED TITLE — split into letters, rainbow glow + wave
+   ============================================================ */
+(function buildTitle(){
+  const el = document.getElementById('title');
+  const palette = ['#00FFC6','#FFE600','#FF2E88','#B026FF','#FF7A00'];
+  const text = el.dataset.text;
+  let i = 0;
+
+  text.split(' ').forEach(word => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    [...word].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'l';
+      s.textContent = ch;
+      s.style.setProperty('--i', i);
+      const c = palette[i % palette.length];
+      s.style.color = c;
+      s.style.textShadow = `0 0 26px ${c}99`;
+      w.appendChild(s);
+      i++;
+    });
+    el.appendChild(w);
+  });
+})();
+
+/* ============================================================
+   2. FLOATING EMOJI BACKGROUND
+   ============================================================ */
+(function floatingEmojis(){
+  const layer = document.getElementById('emojiLayer');
+  const emojis = ['🍕','🍔','🍟','🍚','🍗','🥲','😭','🙏','💸','🍞','🥤','🫡','🍜','🥺','💰','🍩','🧋','🥘'];
+  const count = window.innerWidth < 600 ? 12 : 20;
+
+  for (let i = 0; i < count; i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.setProperty('--size', (16 + Math.random() * 26) + 'px');
+    s.style.setProperty('--dur', (13 + Math.random() * 15) + 's');
+    s.style.setProperty('--delay', (-Math.random() * 25) + 's');
+    layer.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   3. HUNGER METER
+   ============================================================ */
+setTimeout(() => {
+  document.getElementById('meterFill').style.width = '97%';
+}, 600);
+
+/* ============================================================
+   4. TOAST
+   ============================================================ */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   5. RESCUE PACKAGE BUTTONS
+   ============================================================ */
+document.querySelectorAll('.amount').forEach(btn => {
+  btn.addEventListener('click', () => toast(btn.dataset.msg));
+});
+
+/* ============================================================
+   6. THE SHY "NO" BUTTON
+   ============================================================ */
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+let attempts = 0;
+
+const noTexts = [
+  'No 💔',
+  'Are you sure? 🥺',
+  'Steve please 😭',
+  'Think of the children (me)',
+  'My stomach is crying 📢',
+  'But we are friends?? 😳',
+  "I'll pay you in vibes ✨",
+  'One meal. That is all. 🍚',
+  "You're my only hope 🫡",
+  'This button is tired 😮‍💨',
+  'Just click YES 😤',
+  'FINE. YES. 🤝'
+];
+
+function dodge(){
+  attempts++;
+
+  if (attempts >= 9){
+    noBtn.textContent = 'ok fine, YES 🤝';
+    noBtn.style.transform = 'translate(0,0) scale(1)';
+    noBtn.classList.remove('btn-no');
+    noBtn.classList.add('btn-yes');
+    return;
+  }
+
+  const maxX = Math.min(260, window.innerWidth * 0.32);
+  const x = (Math.random() - 0.5) * maxX * 2;
+  const y = (Math.random() - 0.5) * 170;
+  const scale = Math.max(0.5, 1 - attempts * 0.06);
+
+  noBtn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  noBtn.textContent = noTexts[Math.min(attempts, noTexts.length - 1)];
+}
+
+noBtn.addEventListener('mouseenter', dodge);
+noBtn.addEventListener('click', (e) => {
+  if (attempts >= 9){
+    celebrate(e.clientX, e.clientY);
+  } else {
+    dodge();
+  }
+});
+
+/* ============================================================
+   7. CELEBRATION
+   ============================================================ */
+function celebrate(x, y){
+  const overlay = document.getElementById('overlay');
+  overlay.classList.add('show');
+  burst(x || window.innerWidth / 2, y || window.innerHeight / 2);
+}
+
+yesBtn.addEventListener('click', (e) => celebrate(e.clientX, e.clientY));
+document.getElementById('closeBtn').addEventListener('click', () => {
+  document.getElementById('overlay').classList.remove('show');
+});
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'overlay') e.currentTarget.classList.remove('show');
+});
+
+/* ============================================================
+   8. CONFETTI BURST
+   ============================================================ */
+function burst(x, y){
+  const items = ['🎉','🍕','🍔','💰','🍟','🙏','🥳','🍗','🥤','💸','🍚','🫡'];
+  const n = 42;
+
+  for (let i = 0; i < n; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = items[Math.floor(Math.random() * items.length)];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    document.body.appendChild(el);
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * 420;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 160;
+    const rot = Math.random() * 900 - 450;
+
+    el.animate([
+      { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${rot}deg)`, opacity: 0 }
+    ], {
+      duration: 1100 + Math.random() * 1000,
+      easing: 'cubic-bezier(.1,.75,.3,1)'
+    }).onfinish = () => el.remove();
+  }
+}
+
+/* ============================================================
+   9. WHATSAPP SHARE
+   ============================================================ */
+(function whatsapp(){
+  const msg =
+    "STEVE. BRO. LISTEN. 🥲\n\n" +
+    "I built you a whole website because I am officially broke and my stomach is doing karaoke. 🎤\n\n" +
+    "Open this, read the evidence, and save a comrade: " +
+    window.location.href;
+
+  document.getElementById('waBtn').href =
+    'https://wa.me/?text=' + encodeURIComponent(msg);
+})();
+
+/* ============================================================
+   10. SCROLL REVEAL
+   ============================================================ */
+(function reveal(){
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    els.forEach(e => e.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
